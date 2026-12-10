@@ -2,6 +2,26 @@
 
 A notebook collection covering regression, classification, customer churn, résumé parsing, and local Spark aggregation.
 
+## Churn Explorer
+
+The interactive demo has cohort filters, a scenario calculator, and a methodology page with holdout metrics. It uses the repository's public Telco dataset. It collects no contact or account information.
+
+Run locally with Python 3.11 or newer:
+
+```sh
+python -m pip install -r requirements-app.txt
+python -m streamlit run app.py
+```
+
+Open http://localhost:8501. For a container launch:
+
+```sh
+docker build -t churn-explorer .
+docker run --rm -p 127.0.0.1:8501:8501 churn-explorer
+```
+
+On a container host, route HTTPS traffic to container port 8501 and use `/_stcore/health` for the health check. The accompanying notebooks have their own dependency list below.
+
 ## Local setup
 
 Install Python 3.11 and run `python -m pip install -r requirements.txt`, then `jupyter lab`. Run each notebook from its own directory. The résumé parser requires `python -m spacy download en_core_web_sm`. The PySpark example also requires a compatible Java runtime.

@@ -1,0 +1,25 @@
+name: Container smoke test
+on:
+  push:
+    branches: ["main", "new-master", "codex/**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify
+        shell: bash
+        run: |
+          docker build -t churn-explorer .
+          docker run -d --name churn-explorer -p 127.0.0.1:8501:8501 churn-explorer
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:8501/_stcore/health
+          docker exec churn-explorer python -c "from app import load_demo; data, model, metrics, size = load_demo(); assert len(data) > 7000 and size > 1400 and metrics['ROC AUC'] > 0.7"
+      - name: Show service status on failure
+        if: failure()
+        shell: bash
+        run: |
+          docker logs churn-explorer

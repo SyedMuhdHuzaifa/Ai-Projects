@@ -14,6 +14,12 @@ Root notebooks cover K-nearest neighbors, random forests, and regression. `Telco
 
 The churn notebook now stratifies the split and fits the numeric scaler on training data only. Historical notebook outputs were cleared. The Spark notebook now includes a complete grouping example. Supply a résumé PDF you have permission to process and update the notebook input path.
 
+## Deployable demo
+
+The Churn Explorer adds cohort comparisons, on-demand scenario estimates, and holdout evaluation. A cached logistic regression pipeline trains from the bundled Telco dataset. Scenario inputs stay in the browser session. The Docker image runs Streamlit on port 8501.
+
+See the [project README](../README.md) for launch steps.
+
 ## Verification checklist
 
 Run the churn notebook top to bottom and confirm each classifier produces fresh holdout metrics. Run the Spark notebook and confirm both categories total 20. Run the parser with a suitable local PDF.
