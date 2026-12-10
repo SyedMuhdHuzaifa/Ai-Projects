@@ -1,0 +1,9 @@
+jupyterlab
+numpy
+pandas
+matplotlib
+scikit-learn
+xgboost
+pdfminer.six
+spacy
+pyspark>=4,<5
